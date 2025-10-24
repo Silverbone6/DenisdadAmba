@@ -6,7 +6,7 @@ import folium
 from folium import Choropleth
 import numpy as np
 
-df = pd.read_csv("src\data_caba_2022.csv")
+df = pd.read_csv("src\data_amba_2022.csv")
 
 df["geometry"] = df["Geometría en GeoJSON"].apply(lambda x: shape(json.loads(x)))
 
@@ -19,7 +19,7 @@ gdf["codigo_radio"] = gdf["codigo_radio"].astype(str)
 
 m = folium.Map(location=[-34.61, -58.38], zoom_start=12, tiles="CartoDB positron")
 
-bins = list(np.percentile(gdf["densidad"], [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]))
+bins = list(np.percentile(gdf["densidad"], [0, 50, 60, 70, 80, 90, 100]))
 
 Choropleth(
     geo_data=gdf.to_json(),
