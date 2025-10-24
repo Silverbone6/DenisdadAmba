@@ -44,6 +44,6 @@ for _, r in gdf.iterrows():
         folium.GeoJson(r["geometry"], style_function=lambda x: {"fillOpacity": 0})
     )
 
-m.save("mapa_densidad.html")
+m.save("index.html")
 
-print("✅ Mapa generado: abrí 'mapa_densidad.html' en tu navegador.")
+print("Mapa generado")
